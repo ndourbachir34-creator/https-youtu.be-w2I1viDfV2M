@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Générateur de CV — IAM BIG2</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+  <h1>Générateur de CV — IAM BIG2</h1>
+  <p>JavaScript Exam — M. MBOUP | Année 2025/2026</p>
+</header>
+
+<div class="container">
+
+  <!-- FORMULAIRE -->
+  <div class="form-panel">
+    <h2>Informations du CV</h2>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="infos">Infos</button>
+      <button class="tab-btn" data-tab="formations">Formations</button>
+      <button class="tab-btn" data-tab="experiences">Expériences</button>
+      <button class="tab-btn" data-tab="competences">Compétences</button>
+      <button class="tab-btn" data-tab="interets">Intérêts</button>
+    </div>
+
+    <!-- INFOS PERSO -->
+    <div id="tab-infos" class="tab-content active">
+      <label>Nom complet *</label>
+      <input type="text" id="nom" placeholder="Ex: Amadou Diallo" />
+      <span class="error-msg" id="err-nom">Le nom est requis</span>
+
+      <label>Poste / Titre</label>
+      <input type="text" id="poste" placeholder="Ex: Développeur Web Junior" />
+
+      <label>Email *</label>
+      <input type="text" id="email" placeholder="exemple@email.com" />
+      <span class="error-msg" id="err-email">Adresse email invalide</span>
+
+      <label>Téléphone (Sénégal) *</label>
+      <input type="text" id="tel" placeholder="7X XXX XX XX" />
+      <span class="error-msg" id="err-tel">Numéro invalide (format : 7X XXX XX XX)</span>
+
+      <label>Mot de passe (min. 6 caractères)</label>
+      <input type="password" id="motdepasse" placeholder="••••••••" />
+      <span class="error-msg" id="err-mdp">Le mot de passe doit contenir au moins 6 caractères</span>
+
+      <label>Adresse</label>
+      <input type="text" id="adresse" placeholder="Dakar, Sénégal" />
+
+      <label>Résumé / Objectif professionnel</label>
+      <textarea id="resume" rows="3" placeholder="Décrivez votre profil en quelques lignes..."></textarea>
+    </div>
+
+    <!-- FORMATIONS -->
+    <div id="tab-formations" class="tab-content">
+      <label>Diplôme</label>
+      <input type="text" id="f-diplome" placeholder="Ex: BTS Informatique" />
+      <label>École / Université</label>
+      <input type="text" id="f-ecole" placeholder="Ex: IAM Dakar" />
+      <label>Année</label>
+      <input type="text" id="f-annee" placeholder="Ex: 2022 - 2024" />
+      <button class="btn-add" data-section="formations">+ Ajouter</button>
+      <div id="list-formations"></div>
+    </div>
+
+    <!-- EXPERIENCES -->
+    <div id="tab-experiences" class="tab-content">
+      <label>Poste occupé</label>
+      <input type="text" id="e-poste" placeholder="Ex: Stagiaire Développeur" />
+      <label>Entreprise</label>
+      <input type="text" id="e-entreprise" placeholder="Ex: Orange Sénégal" />
+      <label>Période</label>
+      <input type="text" id="e-periode" placeholder="Ex: Juin - Août 2024" />
+      <label>Description</label>
+      <textarea id="e-desc" rows="2" placeholder="Tâches effectuées..."></textarea>
+      <button class="btn-add" data-section="experiences">+ Ajouter</button>
+      <div id="list-experiences"></div>
+    </div>
+
+    <!-- COMPETENCES -->
+    <div id="tab-competences" class="tab-content">
+      <label>Compétence</label>
+      <input type="text" id="c-comp" placeholder="Ex: HTML, CSS, JavaScript..." />
+      <button class="btn-add" data-section="competences">+ Ajouter</button>
+      <div id="list-competences"></div>
+    </div>
+
+    <!-- INTERETS -->
+    <div id="tab-interets" class="tab-content">
+      <label>Centre d'intérêt</label>
+      <input type="text" id="i-interet" placeholder="Ex: Intelligence artificielle, Football..." />
+      <button class="btn-add" data-section="interets">+ Ajouter</button>
+      <div id="list-interets"></div>
+    </div>
+
+    <br>
+    <span class="saved-notice" id="saved-notice"> Sauvegardé automatiquement</span>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="preview-panel">
+    <div class="preview-controls">
+      <label>Modèle :</label>
+      <select id="modele">
+        <option value="classique"> Classique</option>
+        <option value="moderne">Moderne</option>
+      </select>
+      <button class="btn-export" id="btn-export">Exporter PDF</button>
+    </div>
+    <div id="cv-preview">
+      <p class="preview-placeholder">Remplissez le formulaire pour voir votre CV ici...</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<!-- Modules JS -->
+<script src="js/data.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
